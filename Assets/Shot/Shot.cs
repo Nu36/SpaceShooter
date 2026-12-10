@@ -4,16 +4,22 @@ public class Shot : MonoBehaviour
 {
     [SerializeField] private float speed = 5f;
     [SerializeField] private float lifeTime = 5f;
+    [SerializeField] private int damage = 1;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public int Damage { get { return damage; } }
+
     void Start()
     {
         Destroy(gameObject, lifeTime);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        transform.position += Vector3.up * Time.deltaTime * speed;
+        transform.position += transform.up * Time.deltaTime * speed;
+    }
+
+    public void Consume()
+    {
+        Destroy(gameObject);
     }
 }
